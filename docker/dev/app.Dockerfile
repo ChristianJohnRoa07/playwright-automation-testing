@@ -24,18 +24,23 @@ COPY --chown=dev:devgroup ./.devcontainer/.bash_history .bash_history
 RUN chmod 600 .bash_history
 COPY --chown=dev:devgroup ./.devcontainer/.bashrc .bashrc
 
-# Install Playwright system dependencies AND browser binaries into shared folder
-RUN npm install -g playwright && \
-    npx playwright install-deps && \
-    NODE_TLS_REJECT_UNAUTHORIZED=0 npx playwright install
+# Update apt repositories first, then run install-deps with SSL bypass flag
+RUN apt-get update && \
+    npm install -g playwright && \
+    NODE_TLS_REJECT_UNAUTHORIZED=0 npx playwright install-deps && \
+    rm -rf /var/lib/apt/lists/*
 
-# Ensure dev user owns home directory and shared browsers folder
-RUN mkdir -p /ms-playwright && \
-    chown -R dev:devgroup /ms-playwright && \
-    chown -R dev:devgroup ${USER_HOME}
+# Pre-create node_modules and assign dev ownership prior to volume mount
+RUN mkdir -p /ms-playwright ${APP_HOME}/node_modules && \
+    chown -R dev:devgroup /ms-playwright ${APP_HOME} ${USER_HOME}
+
+# Copy entrypoint script
+COPY --chown=dev:devgroup ./docker/dev/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
 
 # Setup app directory and switch user
 WORKDIR ${APP_HOME}
 USER dev
 
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 CMD ["sleep", "infinity"]
