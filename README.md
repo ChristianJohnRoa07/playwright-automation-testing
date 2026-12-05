@@ -22,3 +22,6 @@ This is a simple starter for a javascript Dev Container
     * Exposes the default Node.js port `3000` so that the node.js server is accessible by the host
 * `release.dev.sh` checks the `.env` file and initializes some needed files
     * `.bash_history` persists the history between rebuilds
+
+## Playwright
+* `npx playwright test --ui-host=0.0.0.0 --ui-port=8080` opens a playwright ui trace mode

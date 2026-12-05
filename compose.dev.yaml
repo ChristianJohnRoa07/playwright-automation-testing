@@ -11,7 +11,15 @@ services:
     volumes:
       - ".:/home/dev/code"
       - ".devcontainer/.bash_history:/home/dev/.bash_history"
+      # Preserve downloaded Playwright browser binaries across builds/restarts
+      - playwright-browsers:/ms-playwright
+      # Preserve installed node modules across container recreations
+      - node-modules:/home/dev/code/node_modules
     env_file:
       - ./.env
     ports:
       - 5000:5000
+
+volumes:
+  playwright-browsers:
+  node-modules:
