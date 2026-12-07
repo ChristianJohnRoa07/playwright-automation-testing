@@ -12,7 +12,7 @@ export const LiftInputs = {
     destination: { code: 'CEB', name: 'Cebu' },    
     tripType: 'Round-trip',
     departDay: '7',              
-    returnDay: '10',                               
+    returnDay: '10',  
   },
 } as const;
 
