@@ -64,5 +64,6 @@ export class SelectFlightPage {
 
     async continueToGuestDetails() {
         await this.continueButton.click();
+        await this.page.waitForURL(/\/flights\/guest-details\/?$/i);
     }
 }
